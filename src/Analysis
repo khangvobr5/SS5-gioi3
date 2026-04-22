@@ -1,0 +1,12 @@
+1/Input (Controller):
+-Nhận request: /bai2/dishes
+-Gọi DishService để lấy List<Dish>
+
+2/Processing:
+-Controller add dữ liệu vào Model: model.addAttribute("dishes", list)
+
+3/Output (View):
+-Thymeleaf nhận dishes
+-Lặp bằng th:each
+-Kiểm tra trạng thái isAvailable
+-Nếu false → hiển thị "Hết hàng" màu đỏ

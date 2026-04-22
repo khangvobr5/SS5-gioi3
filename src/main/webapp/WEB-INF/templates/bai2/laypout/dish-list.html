@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Danh sách món</title>
+</head>
+<body>
+
+<h2>Danh sách món ăn</h2>
+
+<p th:if="${error}" th:text="${error}" style="color:red"></p>
+
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Tên</th>
+        <th>Giá</th>
+        <th>Hành động</th>
+    </tr>
+
+    <tr th:each="dish : ${dishes}">
+        <td th:text="${dish.id}"></td>
+        <td th:text="${dish.name}"></td>
+        <td th:text="${dish.price}"></td>
+        <td>
+            <a th:href="@{/bai3/edit/{id}(id=${dish.id})}">Chỉnh sửa</a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>
